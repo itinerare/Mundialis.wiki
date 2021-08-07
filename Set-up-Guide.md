@@ -16,7 +16,7 @@ If you run Mundialis on your own machine/locally, you will not need SSH access. 
 
 ## Software
 
-For either option, you will need:
+For either local or web hosting, you will need:
 - A git client. Sourcetree is recommended for those new to git, but which one you use does not matter so long as you use one. **You must use git or no support will be provided regarding updates, etc.**
 - A text editor (Visual Studio Code is recommended)
 - A command line programm (for your computer. On windows, this is Command Prompt or Powershell)
