@@ -50,6 +50,8 @@ Before anything else, obtain a copy of Mundialis. Via your git client, clone the
 
 In Sourcetree, for instance, File > Clone/New or adding a new tab will bring you to the clone interface. Paste `https://github.com/itinerare/Mundialis.git` into the "Source Path/URL" box, then click "Clone".
 
+Note: it's recommended that you ensure your local branch is named `main` regardless of if you are using the `develop` or a pre-release version, etc. The commands listed in this guide operate under the assumption that this is the case.
+
 # Local Setup
 
 Note that these instructions are tailored for Windows; I cannot provide support for Mac and there are already tutorials on setting up web server software on different Linux distributions.
