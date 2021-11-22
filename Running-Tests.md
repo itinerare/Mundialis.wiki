@@ -16,9 +16,27 @@ Additionally, the tests are not all-encompassing. Some things must be manually t
 - Marking a page's old images as invalid on upload functions properly
 - Sort & search behave as expected
 - Switching between grid and list layout works as expected (Categories, Pages, Lexicon Categories)
-- Wiki-style link parsing
+- Wiki-style link parsing (including link creation as well as wanted page handling)
 
 # Running Tests
+## Setup
+Before running tests for the first time, you will need to create a database for test purposes. The test database will be repeatedly cleared and re-formed, so it's important for it to be separate even from your development database.
+
+By default, the tests are configured to run on a database named `mundialis_test`. It's recommended to create a database with this name.
+
+If you ordinarily access your local mySQL or equivalent via root with no password, you can proceed to testing. If not, it is recommended create a testing .env. This can be done by creating a file named `.env.testing` alongside your existing .env file; one option is to make a duplicate of it and adjust the following values:
+
+```
+APP_ENV=testing
+DB_DATABASE=mundialis_test
+DB_USERNAME=(USERNAME HERE)
+DB_PASSWORD=(PASSWORD HERE)
+```
+
+If the username you use for this is *not* root, you may also need to adjust phpunit.xml (located alongside your .env file) with the username. **Be careful not to commit this change!**
+
+## Testing
+
 Tests can be run via the `php artisan test` command. However, on its own this will run all tests, which as mentioned takes some time. As a result, it is recommended to filter this down to only the relevant tests.
 
 This can be done via use of `--filter` followed by some term-- the name of a group of tests, for instance.
@@ -94,4 +112,14 @@ The following is a list of all test files present in Mundialis as of the time of
     - Tests viewing, clearing, and sending notifications.
 
 # Writing and Modifying Tests
-WIP
+Depending on the nature of the changes you are making, you may need to add and/or modify existing tests. If the changes you are making necessitate it-- for instance, they change the circumstances under which an operation is performed in a way that impacts an existing test, or add new functionality-- **adding to and/or updating tests *is* required**.
+
+Laravel's documentation for testing can be found [here](https://laravel.com/docs/8.x/testing), with the articles on [HTTP Tests](https://laravel.com/docs/8.x/http-tests) and [Database Testing](https://laravel.com/docs/8.x/database-testing) being most relevant.
+
+You should strive to maintain the existing formatting, naming, etc. conventions. The existing tests are broadly commented to aid in this endeavor as well as test modification itself.
+
+## Factories
+
+Factories (see the Database Testing article linked above) are utilized for convenient creation of objects for testing purposes. Most of the objects present in Mundialis are accounted for by default; these factories may be used in writing your own tests or making alterations to existing ones.
+
+In the instance that your changs involve alterations to a model that impact the functionality of an existing factory, or you are creating a model which would benefit from one, **you must also modify and/or create factorie(s) as appropriate**. Similarly, in creating and editing factories you should strive to maintain existing formatting, etc.
