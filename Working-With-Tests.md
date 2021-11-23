@@ -16,7 +16,6 @@ Additionally, the tests are not all-encompassing. Some things must be manually t
 - Marking a page's old images as invalid on upload functions properly
 - Sort & search behave as expected
 - Switching between grid and list layout works as expected (Categories, Pages, Lexicon Categories)
-- Wiki-style link parsing (including link creation as well as wanted page handling)
 - General aesthetics are functional/as expected/UI elements are visually clear in both desktop and mobile views
 
 # Running Tests
@@ -95,6 +94,8 @@ The following is a list of all test files present in Mundialis as of the time of
     - Tests page image editing. Focuses on data around images rather than the image files themselves due to aforementioned limitations.
 - **PageImageViewTest**
     - Tests image modal and image page access.
+- **PageLinkTest**
+    - Tests wiki-style link parsing and page link creation as well as wanted page handling.
 - **PageMoveTest**
     - Tests page moving.
 - **PageProtectTest**
