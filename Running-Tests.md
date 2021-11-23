@@ -4,7 +4,7 @@
 3. [Writing and Modifying Tests](#writing-and-modifying-tests)
 
 # Introduction
-Mundialis includes a full suite of tests for its various functions, utilizing Laravel's support for testing through PHPUnit.
+Mundialis includes a full suite of tests for its various functions, utilizing Laravel's support for testing through PHPUnit. These tests run though different scenarios for different areas of the project, checking for expected behavior.
 
 Consequently, it's recommended when modifying Mundialis to, at minimum, run tests for the area(s) of it that you are modifying. While all tests are run automatically on creation of a pull request, running tests before this point can catch a failing result beforehand, allowing you to make any changes necessary.
 
@@ -17,6 +17,7 @@ Additionally, the tests are not all-encompassing. Some things must be manually t
 - Sort & search behave as expected
 - Switching between grid and list layout works as expected (Categories, Pages, Lexicon Categories)
 - Wiki-style link parsing (including link creation as well as wanted page handling)
+- General aesthetics are functional/as expected/UI elements are visually clear in both desktop and mobile views
 
 # Running Tests
 ## Setup
@@ -47,6 +48,16 @@ For example, the following command would run the tests contained in the `PageEdi
 php artisan test --filter PageEditTest
 ```
 It is recommended to filter tests by file name in this fashion; individual tests, while named descriptively, are aimed at being identifiable in results moreso than being filtered by.
+
+When running tests, it's important to note that the tests are a helpful tool to identify potential issues, but are not absolute. For instance, if a test (that previously succeeded) fails, there are a couple potential reasons:
+
+- The changes you have made to the code have introduced an issue that prevents expected behavior from occurring.
+- The changes you have made have changed the expected behavior such that the tests are no longer accurate.
+    - This means that the tests must be updated to match the new expected behavior! (See [Writing and Modifying Tests](#writing-and-modifying-tests) below.)
+
+In either circumstance, the failing test(s) will be identified to give you an idea of where to look.
+
+Conversely, a passing result does not necessarily mean everything is bug-free! It does, however, mean this is more likely.
 
 ## Test Files
 
@@ -82,7 +93,7 @@ The following is a list of all test files present in Mundialis as of the time of
     - Tests page image deletion and restoration.
 - **PageImageEditTest**
     - Tests page image editing. Focuses on data around images rather than the image files themselves due to aforementioned limitations.
-- **PageImageTest**
+- **PageImageViewTest**
     - Tests image modal and image page access.
 - **PageMoveTest**
     - Tests page moving.
@@ -117,6 +128,17 @@ Depending on the nature of the changes you are making, you may need to add and/o
 Laravel's documentation for testing can be found [here](https://laravel.com/docs/8.x/testing), with the articles on [HTTP Tests](https://laravel.com/docs/8.x/http-tests) and [Database Testing](https://laravel.com/docs/8.x/database-testing) being most relevant.
 
 You should strive to maintain the existing formatting, naming, etc. conventions. The existing tests are broadly commented to aid in this endeavor as well as test modification itself.
+
+Similarly, when writing tests, you should strive to cover a variety of possible circumstances, such as:
+- Viewing a page under various circumstances
+    - ...without any objects (as applicable)
+    - ...with objects (as applicable)
+- Creating *and* editing, as well as deleting, an object
+    - ...including getting the relevant routes
+    - ...with minimal data
+    - ...with different kinds of data (as applicable)
+
+...and/or any other situations that are relevant to your changes. Of course, you can view the existing tests for some examples of this.
 
 ## Factories
 
