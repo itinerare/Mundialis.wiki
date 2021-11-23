@@ -90,7 +90,7 @@ The following is a list of all test files present in Mundialis as of the time of
 - **PageImageViewTest**
     - Tests image modal and image page access.
 - **PageLinkTest**
-    - Tests wiki-style link parsing and page link creation as well as wanted page handling.
+    - Tests wiki-style link parsing and page link creation.
 - **PageMoveTest**
     - Tests page moving.
 - **PageProtectTest**
