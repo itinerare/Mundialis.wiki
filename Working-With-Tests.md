@@ -1,8 +1,3 @@
-# Table of Contents
-1. [Introduction](#introduction)
-2. [Running Tests](#running-tests)
-3. [Writing and Modifying Tests](#writing-and-modifying-tests)
-
 # Introduction
 Mundialis includes a full suite of tests for its various functions, utilizing Laravel's support for testing through PHPUnit. These tests run though different scenarios for different areas of the project, checking for expected behavior.
 

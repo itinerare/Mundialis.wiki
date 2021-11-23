@@ -1,9 +1,3 @@
-# Table of Contents
-1. [Requirements](#requirements)
-2. [Setup](#setup)
-3. [Local Setup](#local-setup)
-4. [Server Setup](#server-setup)
-
 # Requirements
 
 Before performing setup, you should familiarize yourself with Mundialis' requirements as well as the tools you will need for setup.
