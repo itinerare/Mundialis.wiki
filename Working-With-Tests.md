@@ -12,6 +12,7 @@ Additionally, the tests are not all-encompassing. Some things must be manually t
 - Sort & search behave as expected
 - Switching between grid and list layout works as expected (Categories, Pages, Lexicon Categories)
 - General aesthetics are functional/as expected/UI elements are visually clear in both desktop and mobile views
+- Two-factor authentication
 
 # Running Tests
 ## Setup
