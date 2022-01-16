@@ -82,6 +82,8 @@ The following is a list of all test files present in Mundialis as of the time of
     - Tests creation, editing, and deletion of lexicon entries.
 - **PageDeleteTest**
     - Tests page deletion, force-deletion, and restoration. Consequently, includes page image force-deletion tests as well.
+- **PageEditFieldTest**
+    - Tests page creation and editing with specific types of fields in both the main page body and the infobox.
 - **PageEditTest**
     - Tests page creation and editing with core data, including tags.
 - **PageImageDeleteTest**
@@ -100,12 +102,16 @@ The following is a list of all test files present in Mundialis as of the time of
     - Tests page relationship (relevant to pages in the "People" subject) creation and editing, as well as family tree page access.
 - **PageTimeTest**
     - Tests setting dates for events (pages in the "Time" subject) as well as timeline page access.
+- **PageViewFieldTest**
+    - Tests viewing pages with specific fields/types of fields included in them, including the infobox.
 - **PageViewTest**
-    - Tests viewing pages.
+    - Tests viewing pages, including in each subject.
 - **PageWatchTest**
     - Tests watching pages.
 - **SpecialPageTest**
     - Tests viewing special pages.
+- **SubjectDataFieldTest**
+    - Tests template editing of infobox and page body fields, including different field types.
 - **SubjectDataLanguageTest**
     - Tests admin creation and editing of lexicon settings and categories.
 - **SubjectDataTest**
